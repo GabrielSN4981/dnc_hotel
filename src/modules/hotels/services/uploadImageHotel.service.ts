@@ -25,10 +25,19 @@ export class UploadImageHotelService {
 
     if (hotel.image) {
       const hotelImageFilePath = join(directory, hotel.image);
-      const hotelImageFileExists = await stat(hotelImageFilePath);
+      /* const hotelImageFileExists = await stat(hotelImageFilePath);
 
       if (hotelImageFileExists) {
         await unlink(hotelImageFilePath);
+      } */
+
+      try {
+        await stat(hotelImageFilePath);
+        await unlink(hotelImageFilePath);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+          throw error;
+        }
       }
     }
 
