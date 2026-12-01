@@ -17,7 +17,19 @@ export class ReservationRepository implements IReservationRepository {
   }
 
   findById(id: number): Promise<Reservation> {
-    return this.prisma.reservation.findUniqueOrThrow({ where: { id } });
+    return this.prisma.reservation
+      .findUniqueOrThrow({
+        where: { id },
+        include: {
+          user: true,
+        },
+      })
+      .then((reservation) => {
+        if (reservation.user.avatar) {
+          reservation.user.avatar = `${process.env.API_URL}/uploads/${reservation.user.avatar}`;
+        }
+        return reservation;
+      });
   }
 
   findByUser(userId: number): Promise<Reservation[]> {

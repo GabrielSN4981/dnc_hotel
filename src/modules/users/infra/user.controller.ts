@@ -20,6 +20,7 @@ import { ParamId } from 'src/shared/decorators/paramId.decorator';
 import { AuthGuard } from 'src/shared/guards/auth.guard';
 import { User } from 'src/shared/decorators/user.decorator';
 import { Role } from 'generated/prisma/client';
+import type { User as PrismaUser } from 'generated/prisma/client';
 import { Roles } from 'src/shared/decorators/roles.decorator';
 import { RoleGuard } from 'src/shared/guards/role.guard';
 import { UserMatchGuard } from 'src/shared/guards/userMatch.guard';
@@ -64,16 +65,22 @@ export class UserController {
     return this.findAllUsersService.execute(Number(page), Number(limit));
   }
 
-  @Roles(Role.ADMIN)
-  @Get(':id')
-  findOne(@ParamId() id: number) {
-    return this.findOneUserService.execute(id);
+  @Roles(Role.ADMIN, Role.USER)
+  @Get('me')
+  findMe(@User() user: PrismaUser) {
+    return user;
   }
 
   @Roles(Role.ADMIN)
   @Get('email/:email')
   findByEmail(@Param('email') email: string) {
     return this.findByEmailUserService.execute(email);
+  }
+
+  @Roles(Role.ADMIN)
+  @Get(':id')
+  findOne(@ParamId() id: number) {
+    return this.findOneUserService.execute(id);
   }
 
   @UseGuards(UserMatchGuard)

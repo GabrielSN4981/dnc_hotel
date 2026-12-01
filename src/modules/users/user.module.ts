@@ -61,6 +61,7 @@ export class UserModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(UserIdCheckMiddleware)
+      .exclude({ path: 'users/me', method: RequestMethod.GET })
       .forRoutes(
         { path: 'users/:id', method: RequestMethod.GET },
         { path: 'users/:id', method: RequestMethod.PATCH },

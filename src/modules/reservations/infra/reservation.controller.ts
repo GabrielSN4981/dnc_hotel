@@ -21,7 +21,7 @@ export class ReservationController {
     private readonly updateStatusReservationService: UpdateStatusReservationService,
   ) {}
 
-  @Roles(Role.USER)
+  @Roles(Role.ADMIN, Role.USER)
   @Post()
   create(@User('id') id: number, @Body() body: CreateReservationDto) {
     return this.createReservationService.execute(id, body);

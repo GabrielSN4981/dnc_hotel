@@ -14,6 +14,9 @@ async function bootstrap() {
     methods: 'GET,PATCH,POST,DELETE',
   });
 
+  app.useStaticAssets(join(process.cwd(), 'uploads'), {
+    prefix: '/uploads/',
+  });
   app.useStaticAssets(join(process.cwd(), 'uploads-hotel'), {
     prefix: '/uploads-hotel/',
   });
