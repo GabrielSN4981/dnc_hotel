@@ -5,6 +5,7 @@ import { AuthGuard } from 'src/shared/guards/auth.guard';
 import { User } from 'src/shared/decorators/user.decorator';
 import { FindAllReservationService } from '../services/findAllReservation.service';
 import { FindByIdReservationService } from '../services/findByIdReservation.service';
+import { FindByUserReservationService } from '../services/findByUserReservation.service';
 import { UpdateStatusReservationService } from '../services/updateStatusReservation.service';
 import { ParamId } from 'src/shared/decorators/paramId.decorator';
 import { ReservationStatus, Role } from 'generated/prisma/client';
@@ -18,6 +19,7 @@ export class ReservationController {
     private readonly createReservationService: CreateReservationService,
     private readonly findAllReservationService: FindAllReservationService,
     private readonly findByIdReservationService: FindByIdReservationService,
+    private readonly findByUserReservationService: FindByUserReservationService,
     private readonly updateStatusReservationService: UpdateStatusReservationService,
   ) {}
 
@@ -36,7 +38,7 @@ export class ReservationController {
   @Roles(Role.ADMIN, Role.USER)
   @Get('user')
   findByUser(@User('id') id: number) {
-    return this.findByIdReservationService.execute(id);
+    return this.findByUserReservationService.execute(id);
   }
 
   @Roles(Role.ADMIN, Role.USER)
