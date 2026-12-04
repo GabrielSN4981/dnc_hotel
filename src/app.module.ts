@@ -18,7 +18,7 @@ import { RedisModule } from '@nestjs-modules/ioredis';
     ThrottlerModule.forRoot([
       {
         ttl: 5000,
-        limit: 10,
+        limit: 40,
       },
     ]),
     MailerModule.forRoot({
