@@ -17,6 +17,7 @@ import { FindByUserReservationService } from './services/findByUserReservation.s
 import { UpdateStatusReservationService } from './services/updateStatusReservation.service';
 import { HotelsRepositories } from '../hotels/infra/hotels.repository';
 import { UserRepositories } from '../users/infra/user.repository';
+import { FindByHotelReservationService } from './services/findByHotelReservation.service';
 
 @Module({
   imports: [PrismaModule, AuthModule, UserModule, HotelModule],
@@ -26,6 +27,7 @@ import { UserRepositories } from '../users/infra/user.repository';
     FindAllReservationService,
     FindByIdReservationService,
     FindByUserReservationService,
+    FindByHotelReservationService,
     UpdateStatusReservationService,
     {
       provide: RESERVATION_REPOSITORY_TOKEN,

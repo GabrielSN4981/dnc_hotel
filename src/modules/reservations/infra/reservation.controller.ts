@@ -11,6 +11,7 @@ import { ParamId } from 'src/shared/decorators/paramId.decorator';
 import { ReservationStatus, Role } from 'generated/prisma/client';
 import { RoleGuard } from 'src/shared/guards/role.guard';
 import { Roles } from 'src/shared/decorators/roles.decorator';
+import { FindByHotelReservationService } from '../services/findByHotelReservation.service';
 
 @UseGuards(AuthGuard, RoleGuard)
 @Controller('reservations')
@@ -20,6 +21,7 @@ export class ReservationController {
     private readonly findAllReservationService: FindAllReservationService,
     private readonly findByIdReservationService: FindByIdReservationService,
     private readonly findByUserReservationService: FindByUserReservationService,
+    private readonly findByHotelReservationService: FindByHotelReservationService,
     private readonly updateStatusReservationService: UpdateStatusReservationService,
   ) {}
 
@@ -45,6 +47,12 @@ export class ReservationController {
   @Get(':id')
   findOne(@ParamId() id: number) {
     return this.findByIdReservationService.execute(id);
+  }
+
+  @Roles(Role.ADMIN, Role.USER)
+  @Get('hotel/:id')
+  findByHotel(@ParamId() id: number) {
+    return this.findByHotelReservationService.execute(id);
   }
 
   @Roles(Role.ADMIN)
