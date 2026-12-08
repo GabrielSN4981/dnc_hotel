@@ -31,7 +31,7 @@ import { RedisModule } from '@nestjs-modules/ioredis';
     ReservationModule,
     RedisModule.forRoot({
       type: 'single',
-      url: `redis://${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`,
+      url: `${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`,
     }),
   ],
   providers: [
