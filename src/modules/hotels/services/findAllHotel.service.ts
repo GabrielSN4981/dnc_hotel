@@ -18,8 +18,11 @@ export class FindAllHotelService {
     @InjectRedis() private readonly redis: Redis,
   ) {}
 
-  async execute(page: number = 1, limit: number = 10) {
-    const offSet = (page - 1) * limit;
+  async execute(page: number = 0, limit: number = 10) {
+    page = Math.max(0, page);
+    limit = Math.max(1, limit);
+
+    const offSet = page * limit;
 
     const redisCacheKey = getRedisCacheKey(page, limit);
     const dataRedis = await this.redis.get(redisCacheKey);
@@ -34,7 +37,7 @@ export class FindAllHotelService {
           hotel.image = `${process.env.APP_API_URL}/hotel-image/${hotel.image}`;
         }
       }); */
-      await this.redis.set(REDIS_HOTEL_KEY, JSON.stringify(data));
+      await this.redis.set(redisCacheKey, JSON.stringify(data));
     }
 
     const total = await this.hotelRepositories.countHotels();
